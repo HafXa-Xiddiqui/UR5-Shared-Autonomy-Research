@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="ur5_ur7e_collaboration">
+  <group name="ur5_arm">
+    <chain base_link="ur5_base_link" tip_link="ur5_tool0" />
+  </group>
+  <group_state name="home" group="ur5_arm">
+    <joint name="ur5_shoulder_pan_joint" value="0.0" />
+    <joint name="ur5_shoulder_lift_joint" value="-1.5707963267948966" />
+    <joint name="ur5_elbow_joint" value="1.5707963267948966" />
+    <joint name="ur5_wrist_1_joint" value="-1.5707963267948966" />
+    <joint name="ur5_wrist_2_joint" value="-1.5707963267948966" />
+    <joint name="ur5_wrist_3_joint" value="0.0" />
+  </group_state>
+  <group name="ur7e_arm">
+    <chain base_link="ur7e_base_link" tip_link="ur7e_tool0" />
+  </group>
+  <group_state name="home" group="ur7e_arm">
+    <joint name="ur7e_shoulder_pan_joint" value="0.0" />
+    <joint name="ur7e_shoulder_lift_joint" value="-1.5707963267948966" />
+    <joint name="ur7e_elbow_joint" value="1.5707963267948966" />
+    <joint name="ur7e_wrist_1_joint" value="-1.5707963267948966" />
+    <joint name="ur7e_wrist_2_joint" value="-1.5707963267948966" />
+    <joint name="ur7e_wrist_3_joint" value="0.0" />
+  </group_state>
+  <group name="both_arms">
+    <group name="ur5_arm" />
+    <group name="ur7e_arm" />
+  </group>
+  <disable_collisions link1="world" link2="ur5_base_link" reason="Adjacent" />
+  <disable_collisions link1="ur5_base_link" link2="ur5_base_link_inertia" reason="Adjacent" />
+  <disable_collisions link1="ur5_base_link_inertia" link2="ur5_shoulder_link" reason="Adjacent" />
+  <disable_collisions link1="ur5_shoulder_link" link2="ur5_upper_arm_link" reason="Adjacent" />
+  <disable_collisions link1="ur5_upper_arm_link" link2="ur5_forearm_link" reason="Adjacent" />
+  <disable_collisions link1="ur5_forearm_link" link2="ur5_wrist_1_link" reason="Adjacent" />
+  <disable_collisions link1="ur5_wrist_1_link" link2="ur5_wrist_2_link" reason="Adjacent" />
+  <disable_collisions link1="ur5_wrist_2_link" link2="ur5_wrist_3_link" reason="Adjacent" />
+  <disable_collisions link1="ur5_wrist_3_link" link2="ur5_ft_frame" reason="Adjacent" />
+  <disable_collisions link1="ur5_base_link" link2="ur5_base" reason="Adjacent" />
+  <disable_collisions link1="ur5_wrist_3_link" link2="ur5_flange" reason="Adjacent" />
+  <disable_collisions link1="ur5_flange" link2="ur5_tool0" reason="Adjacent" />
+  <disable_collisions link1="ur5_tool0" link2="ur5_gripper_palm" reason="Adjacent" />
+  <disable_collisions link1="ur5_tool0" link2="ur5_gripper_finger_left" reason="Adjacent" />
+  <disable_collisions link1="ur5_tool0" link2="ur5_gripper_finger_right" reason="Adjacent" />
+  <disable_collisions link1="world" link2="ur7e_base_link" reason="Adjacent" />
+  <disable_collisions link1="ur7e_base_link" link2="ur7e_base_link_inertia" reason="Adjacent" />
+  <disable_collisions link1="ur7e_base_link_inertia" link2="ur7e_shoulder_link" reason="Adjacent" />
+  <disable_collisions link1="ur7e_shoulder_link" link2="ur7e_upper_arm_link" reason="Adjacent" />
+  <disable_collisions link1="ur7e_upper_arm_link" link2="ur7e_forearm_link" reason="Adjacent" />
+  <disable_collisions link1="ur7e_forearm_link" link2="ur7e_wrist_1_link" reason="Adjacent" />
+  <disable_collisions link1="ur7e_wrist_1_link" link2="ur7e_wrist_2_link" reason="Adjacent" />
+  <disable_collisions link1="ur7e_wrist_2_link" link2="ur7e_wrist_3_link" reason="Adjacent" />
+  <disable_collisions link1="ur7e_wrist_3_link" link2="ur7e_ft_frame" reason="Adjacent" />
+  <disable_collisions link1="ur7e_base_link" link2="ur7e_base" reason="Adjacent" />
+  <disable_collisions link1="ur7e_wrist_3_link" link2="ur7e_flange" reason="Adjacent" />
+  <disable_collisions link1="ur7e_flange" link2="ur7e_tool0" reason="Adjacent" />
+  <disable_collisions link1="ur7e_tool0" link2="ur7e_gripper_palm" reason="Adjacent" />
+  <disable_collisions link1="ur7e_tool0" link2="ur7e_gripper_finger_left" reason="Adjacent" />
+  <disable_collisions link1="ur7e_tool0" link2="ur7e_gripper_finger_right" reason="Adjacent" />
+</robot>

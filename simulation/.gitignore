@@ -1,0 +1,8 @@
+build/
+install/
+log/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.egg-info/
+.vscode/*.log

@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="collaborative_pick_place">
+    <physics name="default_physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <light name="sun" type="directional">
+      <pose>0 0 5 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse><specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.4 0.2 -1</direction>
+    </light>
+    <model name="floor">
+      <static>true</static>
+      <link name="floor_link">
+        <collision name="collision"><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry></collision>
+        <visual name="visual"><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry>
+          <material><ambient>0.66 0.68 0.70 1</ambient><diffuse>0.66 0.68 0.70 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="worktable">
+      <static>true</static>
+      <link name="table_top">
+        <pose>0 0 0.72 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>1.2 0.8 0.06</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.2 0.8 0.06</size></box></geometry>
+          <material><ambient>0.30 0.36 0.39 1</ambient><diffuse>0.30 0.36 0.39 1</diffuse></material></visual>
+      </link>
+      <link name="leg_0_0"><pose>-0.52 -0.32 0.345 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>0.055 0.055 0.69</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.055 0.055 0.69</size></box></geometry>
+          <material><ambient>0.17 0.18 0.20 1</ambient><diffuse>0.17 0.18 0.20 1</diffuse></material></visual>
+      </link>
+      <link name="leg_0_1"><pose>-0.52 0.32 0.345 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>0.055 0.055 0.69</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.055 0.055 0.69</size></box></geometry>
+          <material><ambient>0.17 0.18 0.20 1</ambient><diffuse>0.17 0.18 0.20 1</diffuse></material></visual>
+      </link>
+      <link name="leg_1_0"><pose>0.52 -0.32 0.345 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>0.055 0.055 0.69</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.055 0.055 0.69</size></box></geometry>
+          <material><ambient>0.17 0.18 0.20 1</ambient><diffuse>0.17 0.18 0.20 1</diffuse></material></visual>
+      </link>
+      <link name="leg_1_1"><pose>0.52 0.32 0.345 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>0.055 0.055 0.69</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.055 0.055 0.69</size></box></geometry>
+          <material><ambient>0.17 0.18 0.20 1</ambient><diffuse>0.17 0.18 0.20 1</diffuse></material></visual>
+      </link>
+    </model>
+    <!-- Robot mounting pedestal. Spawn robot model on top at z=0.73. -->
+    <model name="ur5_mount_left"><static>true</static><pose>-1.0 0 0 0 0 0</pose>
+      <link name="pedestal"><pose>0 0 0.35 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>0.30 0.30 0.70</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.30 0.30 0.70</size></box></geometry>
+          <material><ambient>0.2 0.35 0.55 1</ambient><diffuse>0.2 0.35 0.55 1</diffuse></material></visual>
+      </link>
+    </model>
+    <!-- Robot mounting pedestal. Spawn robot model on top at z=0.73. -->
+    <model name="ur7e_mount_right"><static>true</static><pose>1.0 0 0 0 0 0</pose>
+      <link name="pedestal"><pose>0 0 0.35 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>0.30 0.30 0.70</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.30 0.30 0.70</size></box></geometry>
+          <material><ambient>0.20 0.50 0.37 1</ambient><diffuse>0.20 0.50 0.37 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="box_1"><pose>-0.35 -0.2 0.775 0 0 0</pose>
+      <link name="body"><inertial><mass>0.1</mass><inertia><ixx>0.000041667</ixx><iyy>0.000041667</iyy><izz>0.000041667</izz></inertia></inertial>
+        <collision name="collision"><geometry><box><size>0.05 0.05 0.05</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material><ambient>0.86 0.18 0.16 1</ambient><diffuse>0.86 0.18 0.16 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="box_2"><pose>-0.35 0 0.775 0 0 0</pose>
+      <link name="body"><inertial><mass>0.1</mass><inertia><ixx>0.000041667</ixx><iyy>0.000041667</iyy><izz>0.000041667</izz></inertia></inertial>
+        <collision name="collision"><geometry><box><size>0.05 0.05 0.05</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material><ambient>0.15 0.39 0.88 1</ambient><diffuse>0.15 0.39 0.88 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="box_3"><pose>-0.35 0.2 0.775 0 0 0</pose>
+      <link name="body"><inertial><mass>0.1</mass><inertia><ixx>0.000041667</ixx><iyy>0.000041667</iyy><izz>0.000041667</izz></inertia></inertial>
+        <collision name="collision"><geometry><box><size>0.05 0.05 0.05</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material><ambient>0.12 0.69 0.34 1</ambient><diffuse>0.12 0.69 0.34 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="box_4"><pose>0.35 -0.2 0.775 0 0 0</pose>
+      <link name="body"><inertial><mass>0.1</mass><inertia><ixx>0.000041667</ixx><iyy>0.000041667</iyy><izz>0.000041667</izz></inertia></inertial>
+        <collision name="collision"><geometry><box><size>0.05 0.05 0.05</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material><ambient>0.98 0.67 0.09 1</ambient><diffuse>0.98 0.67 0.09 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="box_5"><pose>0.35 0 0.775 0 0 0</pose>
+      <link name="body"><inertial><mass>0.1</mass><inertia><ixx>0.000041667</ixx><iyy>0.000041667</iyy><izz>0.000041667</izz></inertia></inertial>
+        <collision name="collision"><geometry><box><size>0.05 0.05 0.05</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material><ambient>0.72 0.25 0.75 1</ambient><diffuse>0.72 0.25 0.75 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="box_6"><pose>0.35 0.2 0.775 0 0 0</pose>
+      <link name="body"><inertial><mass>0.1</mass><inertia><ixx>0.000041667</ixx><iyy>0.000041667</iyy><izz>0.000041667</izz></inertia></inertial>
+        <collision name="collision"><geometry><box><size>0.05 0.05 0.05</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material><ambient>0.15 0.74 0.76 1</ambient><diffuse>0.15 0.74 0.76 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

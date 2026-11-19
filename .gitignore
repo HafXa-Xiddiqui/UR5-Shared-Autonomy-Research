@@ -1,0 +1,35 @@
+# ROS / colcon
+**/build/
+**/install/
+**/log/
+**/logs/
+**/log_*/
+**/.colcon_install_layout
+**/.pytest_cache/
+**/__pycache__/
+*.py[cod]
+# Editor / runtime
+.vscode/
+.idea/
+*.swp
+*.bak
+*.backup
+*.before_*
+*~
+# Local logs/measurements and private configuration
+**/results/*.json
+**/results/*.csv
+**/results/*.log
+**/records/
+**/replan_records/
+**/*calibration*.yaml
+**/real_start_candidate.json
+**/real_rrt_first_preview.json
+.env
+.env.*
+# Media and data
+*.mp4
+*.webm
+*.bag
+*.db3
+*.mcap

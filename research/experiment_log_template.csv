@@ -1,0 +1,1 @@
+run_id,date_utc,environment,software_revision,start_preset,goal_id,planner_id,obstacle_type,planned_path_joint_rad,planned_duration_s,actual_duration_s,stop_trigger_fraction,stop_confirmed,replan_success,goal_error_rad,result,notes

@@ -1,0 +1,1429 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="collaborative_pick_place">
+    <physics name="default_physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <light name="sun" type="directional">
+      <pose>0 0 5 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.4 0.2 -1</direction>
+    </light>
+    <model name="floor">
+      <static>true</static>
+      <link name="floor_link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>8 8</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>8 8</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.66 0.68 0.70 1</ambient>
+            <diffuse>0.66 0.68 0.70 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="worktable">
+      <static>true</static>
+      <link name="table_top">
+        <pose>0 0 0.72 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.2 0.8 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.2 0.8 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.30 0.36 0.39 1</ambient>
+            <diffuse>0.30 0.36 0.39 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="leg_0_0">
+        <pose>-0.52 -0.32 0.345 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.055 0.055 0.69</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.055 0.055 0.69</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.17 0.18 0.20 1</ambient>
+            <diffuse>0.17 0.18 0.20 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="leg_0_1">
+        <pose>-0.52 0.32 0.345 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.055 0.055 0.69</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.055 0.055 0.69</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.17 0.18 0.20 1</ambient>
+            <diffuse>0.17 0.18 0.20 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="leg_1_0">
+        <pose>0.52 -0.32 0.345 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.055 0.055 0.69</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.055 0.055 0.69</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.17 0.18 0.20 1</ambient>
+            <diffuse>0.17 0.18 0.20 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="leg_1_1">
+        <pose>0.52 0.32 0.345 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.055 0.055 0.69</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.055 0.055 0.69</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.17 0.18 0.20 1</ambient>
+            <diffuse>0.17 0.18 0.20 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ur5_mount_left">
+      <static>true</static>
+      <pose>-0.8 0 0 0 0 0</pose>
+      <link name="pedestal">
+        <pose>0 0 0.35 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.30 0.30 0.70</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.30 0.30 0.70</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.2 0.35 0.55 1</ambient>
+            <diffuse>0.2 0.35 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ur7e_mount_right">
+      <static>true</static>
+      <pose>0.8 0 0 0 0 0</pose>
+      <link name="pedestal">
+        <pose>0 0 0.35 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.30 0.30 0.70</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.30 0.30 0.70</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.20 0.50 0.37 1</ambient>
+            <diffuse>0.20 0.50 0.37 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="box_1">
+      <pose>-0.35 -0.2 0.775 0 0 0</pose>
+      <link name="body">
+        <inertial>
+          <mass>0.1</mass>
+          <inertia>
+            <ixx>0.000041667</ixx>
+            <iyy>0.000041667</iyy>
+            <izz>0.000041667</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.05</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.18 0.16 1</ambient>
+            <diffuse>0.86 0.18 0.16 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="box_2">
+      <pose>-0.35 0 0.775 0 0 0</pose>
+      <link name="body">
+        <inertial>
+          <mass>0.1</mass>
+          <inertia>
+            <ixx>0.000041667</ixx>
+            <iyy>0.000041667</iyy>
+            <izz>0.000041667</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.05</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.39 0.88 1</ambient>
+            <diffuse>0.15 0.39 0.88 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="box_3">
+      <pose>-0.35 0.2 0.775 0 0 0</pose>
+      <link name="body">
+        <inertial>
+          <mass>0.1</mass>
+          <inertia>
+            <ixx>0.000041667</ixx>
+            <iyy>0.000041667</iyy>
+            <izz>0.000041667</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.05</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.12 0.69 0.34 1</ambient>
+            <diffuse>0.12 0.69 0.34 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="box_4">
+      <pose>0.35 -0.2 0.775 0 0 0</pose>
+      <link name="body">
+        <inertial>
+          <mass>0.1</mass>
+          <inertia>
+            <ixx>0.000041667</ixx>
+            <iyy>0.000041667</iyy>
+            <izz>0.000041667</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.05</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.98 0.67 0.09 1</ambient>
+            <diffuse>0.98 0.67 0.09 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="box_5">
+      <pose>0.35 0 0.775 0 0 0</pose>
+      <link name="body">
+        <inertial>
+          <mass>0.1</mass>
+          <inertia>
+            <ixx>0.000041667</ixx>
+            <iyy>0.000041667</iyy>
+            <izz>0.000041667</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.05</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.25 0.75 1</ambient>
+            <diffuse>0.72 0.25 0.75 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="box_6">
+      <pose>0.35 0.2 0.775 0 0 0</pose>
+      <link name="body">
+        <inertial>
+          <mass>0.1</mass>
+          <inertia>
+            <ixx>0.000041667</ixx>
+            <iyy>0.000041667</iyy>
+            <izz>0.000041667</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.05</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.74 0.76 1</ambient>
+            <diffuse>0.15 0.74 0.76 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ur5_left">
+      <static>false</static>
+      <pose>-0.8 0 0.70 0 0 0</pose>
+      <joint name="ur5_base_joint" type="fixed">
+        <pose relative_to="__model__">0 0 0 0 0 0</pose>
+        <parent>world</parent>
+        <child>ur5_base_link</child>
+      </joint>
+      <link name="ur5_base_link">
+        <pose relative_to="ur5_base_joint">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>4</mass>
+          <inertia>
+            <ixx>0.0044333315599999999</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0044333315599999999</iyy>
+            <iyz>0</iyz>
+            <izz>0.0071999999999999998</izz>
+          </inertia>
+        </inertial>
+        <collision name="ur5_base_link_inertia_collision">
+          <pose>0 0 0 0 0 -2.4492935982947059e-16</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5/collision/base.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ur5_base_link_inertia_visual">
+          <pose>0 0 0 0 0 -2.4492935982947059e-16</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5/visual/base.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      <gravity>false</gravity></link>
+      <joint name="ur5_shoulder_pan_joint" type="revolute">
+        <pose relative_to="ur5_base_link">0 0 0.089159000000000002 0 0 3.1415926535897931</pose>
+        <parent>ur5_base_link</parent>
+        <child>ur5_shoulder_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-6.2831853071795862</lower>
+            <upper>6.2831853071795862</upper>
+            <effort>150</effort>
+            <velocity>3.1415926535897931</velocity>
+          </limit>
+          <dynamics>
+            <damping>0</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="ur5_shoulder_link">
+        <pose relative_to="ur5_shoulder_pan_joint">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 -0.0019300000000000001 -0.025610000000000001 0 0 0</pose>
+          <mass>3.7000000000000002</mass>
+          <inertia>
+            <ixx>0.01497235833333333</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.01497235833333333</iyy>
+            <iyz>0</iyz>
+            <izz>0.010406250000000001</izz>
+          </inertia>
+        </inertial>
+        <collision name="ur5_shoulder_link_collision">
+          <pose>0 0 0 0 0 3.1415926535897931</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5/collision/shoulder.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ur5_shoulder_link_visual">
+          <pose>0 0 0 0 0 3.1415926535897931</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5/visual/shoulder.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      <gravity>false</gravity></link>
+      <joint name="ur5_shoulder_lift_joint" type="revolute">
+        <pose relative_to="ur5_shoulder_link">0 0 0 1.5707963270000003 0 0</pose>
+        <parent>ur5_shoulder_link</parent>
+        <child>ur5_upper_arm_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-6.2831853071795862</lower>
+            <upper>6.2831853071795862</upper>
+            <effort>150</effort>
+            <velocity>3.1415926535897931</velocity>
+          </limit>
+          <dynamics>
+            <damping>0</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="ur5_upper_arm_link">
+        <pose relative_to="ur5_shoulder_lift_joint">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>-0.21249999999999999 0 0.11336 0 1.5707963267948966 0</pose>
+          <mass>8.3930000000000007</mass>
+          <inertia>
+            <ixx>0.13388583541666671</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.13388583541666671</iyy>
+            <iyz>0</iyz>
+            <izz>0.0151074</izz>
+          </inertia>
+        </inertial>
+        <collision name="ur5_upper_arm_link_collision">
+          <pose>0 0 0.13585 1.5707963267948959 5.5511151231257827e-17 -1.5707963267948959</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5/collision/upperarm.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ur5_upper_arm_link_visual">
+          <pose>0 0 0.13585 1.5707963267948959 5.5511151231257827e-17 -1.5707963267948959</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5/visual/upperarm.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      <gravity>false</gravity></link>
+      <joint name="ur5_elbow_joint" type="revolute">
+        <pose relative_to="ur5_upper_arm_link">-0.42499999999999999 0 0 0 0 0</pose>
+        <parent>ur5_upper_arm_link</parent>
+        <child>ur5_forearm_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-3.1415926535897931</lower>
+            <upper>3.1415926535897931</upper>
+            <effort>150</effort>
+            <velocity>3.1415926535897931</velocity>
+          </limit>
+          <dynamics>
+            <damping>0</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="ur5_forearm_link">
+        <pose relative_to="ur5_elbow_joint">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>-0.24224999999999999 0 0.026499999999999999 0 1.5707963267948966 0</pose>
+          <mass>2.3300000000000001</mass>
+          <inertia>
+            <ixx>0.031216803515624999</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.031216803515624999</iyy>
+            <iyz>0</iyz>
+            <izz>0.0040949999999999997</izz>
+          </inertia>
+        </inertial>
+        <collision name="ur5_forearm_link_collision">
+          <pose>0 0 0.016500000000000001 1.5707963267948959 5.5511151231257827e-17 -1.5707963267948959</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5/collision/forearm.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ur5_forearm_link_visual">
+          <pose>0 0 0.016500000000000001 1.5707963267948959 5.5511151231257827e-17 -1.5707963267948959</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5/visual/forearm.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      <gravity>false</gravity></link>
+      <joint name="ur5_wrist_1_joint" type="revolute">
+        <pose relative_to="ur5_forearm_link">-0.39224999999999999 0 0.10915 0 0 0</pose>
+        <parent>ur5_forearm_link</parent>
+        <child>ur5_wrist_1_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-6.2831853071795862</lower>
+            <upper>6.2831853071795862</upper>
+            <effort>28</effort>
+            <velocity>3.1415926535897931</velocity>
+          </limit>
+          <dynamics>
+            <damping>0</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="ur5_wrist_1_link">
+        <pose relative_to="ur5_wrist_1_joint">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 -0.01634 -0.0018 0 0 0</pose>
+          <mass>1.2190000000000001</mass>
+          <inertia>
+            <ixx>0.0020138895833333331</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0020138895833333331</iyy>
+            <iyz>0</iyz>
+            <izz>0.0021941999999999999</izz>
+          </inertia>
+        </inertial>
+        <collision name="ur5_wrist_1_link_collision">
+          <pose>0 0 -0.092999999999999999 1.5707963267948959 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5/collision/wrist1.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ur5_wrist_1_link_visual">
+          <pose>0 0 -0.092999999999999999 1.5707963267948959 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5/visual/wrist1.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      <gravity>false</gravity></link>
+      <joint name="ur5_wrist_2_joint" type="revolute">
+        <pose relative_to="ur5_wrist_1_link">0 -0.094649999999999998 -1.941303950897609e-11 1.5707963270000003 0 0</pose>
+        <parent>ur5_wrist_1_link</parent>
+        <child>ur5_wrist_2_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-6.2831853071795862</lower>
+            <upper>6.2831853071795862</upper>
+            <effort>28</effort>
+            <velocity>3.1415926535897931</velocity>
+          </limit>
+          <dynamics>
+            <damping>0</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="ur5_wrist_2_link">
+        <pose relative_to="ur5_wrist_2_joint">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0.01634 -0.0018 0 0 0</pose>
+          <mass>1.2190000000000001</mass>
+          <inertia>
+            <ixx>0.001831039583333333</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.001831039583333333</iyy>
+            <iyz>0</iyz>
+            <izz>0.0021941999999999999</izz>
+          </inertia>
+        </inertial>
+        <collision name="ur5_wrist_2_link_collision">
+          <pose>0 0 -0.095000000000000001 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5/collision/wrist2.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ur5_wrist_2_link_visual">
+          <pose>0 0 -0.095000000000000001 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5/visual/wrist2.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      <gravity>false</gravity></link>
+      <joint name="ur5_wrist_3_joint" type="revolute">
+        <pose relative_to="ur5_wrist_2_link">0 0.082299999999999998 -1.6880012166811751e-11 -1.5707963270000003 1.2246467991473527e-16 -1.224646799147353e-16</pose>
+        <parent>ur5_wrist_2_link</parent>
+        <child>ur5_wrist_3_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-6.2831853071795862</lower>
+            <upper>6.2831853071795862</upper>
+            <effort>28</effort>
+            <velocity>3.1415926535897931</velocity>
+          </limit>
+          <dynamics>
+            <damping>0</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="ur5_wrist_3_link">
+        <pose relative_to="ur5_wrist_3_joint">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>-1.0269732390675911e-17 8.0498562010406429e-18 0.03560883071914768 0 0 0</pose>
+          <mass>0.33789999999999998</mass>
+          <inertia>
+            <ixx>0.00136617373680325</ixx>
+            <ixy>7.081923622059983e-20</ixy>
+            <ixz>2.06095825089197e-19</ixz>
+            <iyy>0.00111617373680325</iyy>
+            <iyz>-1.0603558557652279e-19</iyz>
+            <izz>0.00068211718750000011</izz>
+          </inertia>
+        </inertial>
+        <collision name="ur5_wrist_3_link_collision">
+          <pose>0 0 -0.081799999999999998 1.5707963267948959 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5/collision/wrist3.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <collision name="ur5_wrist_3_link_fixed_joint_lump__ur5_gripper_finger_left_collision_collision_1">
+          <pose>-4.163336342344337e-17 0.050000000000000003 0.105 -2.4651903288156619e-32 -2.2204460492503131e-16 2.2204460492503131e-16</pose>
+          <geometry>
+            <box>
+              <size>0.012999999999999999 0.014999999999999999 0.095000000000000001</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="ur5_wrist_3_link_fixed_joint_lump__ur5_gripper_finger_right_collision_collision_2">
+          <pose>0 -0.050000000000000003 0.105 -2.4651903288156619e-32 -2.2204460492503131e-16 2.2204460492503131e-16</pose>
+          <geometry>
+            <box>
+              <size>0.012999999999999999 0.014999999999999999 0.095000000000000001</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="ur5_wrist_3_link_fixed_joint_lump__ur5_gripper_palm_collision_collision_3">
+          <pose>-6.9388939039072284e-18 0 0.035000000000000003 -2.4651903288156619e-32 -2.2204460492503131e-16 2.2204460492503131e-16</pose>
+          <geometry>
+            <box>
+              <size>0.074999999999999997 0.074999999999999997 0.055</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ur5_wrist_3_link_visual">
+          <pose>0 0 -0.081799999999999998 1.5707963267948959 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5/visual/wrist3.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <visual name="ur5_wrist_3_link_fixed_joint_lump__ur5_gripper_finger_left_visual_visual_1">
+          <pose>-4.163336342344337e-17 0.050000000000000003 0.105 -2.4651903288156619e-32 -2.2204460492503131e-16 2.2204460492503131e-16</pose>
+          <geometry>
+            <box>
+              <size>0.012999999999999999 0.014999999999999999 0.095000000000000001</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.875 0.900000036 0.9375 1</diffuse>
+            <ambient>0.875 0.900000036 0.9375 1</ambient>
+          </material>
+        </visual>
+        <visual name="ur5_wrist_3_link_fixed_joint_lump__ur5_gripper_finger_right_visual_visual_2">
+          <pose>0 -0.050000000000000003 0.105 -2.4651903288156619e-32 -2.2204460492503131e-16 2.2204460492503131e-16</pose>
+          <geometry>
+            <box>
+              <size>0.012999999999999999 0.014999999999999999 0.095000000000000001</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.875 0.900000036 0.9375 1</diffuse>
+            <ambient>0.875 0.900000036 0.9375 1</ambient>
+          </material>
+        </visual>
+        <visual name="ur5_wrist_3_link_fixed_joint_lump__ur5_gripper_palm_visual_visual_3">
+          <pose>-6.9388939039072284e-18 0 0.035000000000000003 -2.4651903288156619e-32 -2.2204460492503131e-16 2.2204460492503131e-16</pose>
+          <geometry>
+            <box>
+              <size>0.074999999999999997 0.074999999999999997 0.055</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.174999997 0.199999988 0.237499997 1</diffuse>
+            <ambient>0.174999997 0.199999988 0.237499997 1</ambient>
+          </material>
+        </visual>
+      <gravity>false</gravity></link>
+      <plugin name="gz_ros2_control::GazeboSimROS2ControlPlugin" filename="libgz_ros2_control-system.so">
+        <parameters>/home/hafsa/UR5_Reactive_Planning_GitHub_Monorepo/UR5_Reactive_Planning_Research/MultiRobot_Collaboration/collaborative_robot_cell_dynamic/config/ur5_controllers.yaml</parameters>
+        <ros>
+          <namespace>/ur5</namespace>
+        </ros>
+      </plugin>
+      <frame name="ur5_base_link-base_fixed_joint" attached_to="ur5_base_link">
+        <pose>0 0 0 0 0 3.1415926535897931</pose>
+      </frame>
+      <frame name="ur5_base" attached_to="ur5_base_link-base_fixed_joint">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ur5_base_link-base_link_inertia" attached_to="ur5_base_link">
+        <pose>0 0 0 0 0 3.1415926535897931</pose>
+      </frame>
+      <frame name="ur5_base_link_inertia" attached_to="ur5_base_link-base_link_inertia">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ur5_gripper_finger_left_fixed" attached_to="ur5_tool0">
+        <pose>0 0.050000000000000003 0.105 0 0 0</pose>
+      </frame>
+      <frame name="ur5_gripper_finger_left" attached_to="ur5_gripper_finger_left_fixed">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ur5_gripper_finger_right_fixed" attached_to="ur5_tool0">
+        <pose>0 -0.050000000000000003 0.105 0 0 0</pose>
+      </frame>
+      <frame name="ur5_gripper_finger_right" attached_to="ur5_gripper_finger_right_fixed">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ur5_gripper_palm_fixed" attached_to="ur5_tool0">
+        <pose>0 0 0.035000000000000003 0 0 0</pose>
+      </frame>
+      <frame name="ur5_gripper_palm" attached_to="ur5_gripper_palm_fixed">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ur5_flange-tool0" attached_to="ur5_flange">
+        <pose>0 0 0 1.5707963267948959 -5.5511151231257827e-17 1.5707963267948959</pose>
+      </frame>
+      <frame name="ur5_tool0" attached_to="ur5_flange-tool0">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ur5_wrist_3-flange" attached_to="ur5_wrist_3_link">
+        <pose>0 0 0 -1.5707963267948957 -1.5707963267948966 0</pose>
+      </frame>
+      <frame name="ur5_flange" attached_to="ur5_wrist_3-flange">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ur5_wrist_3_link-ft_frame" attached_to="ur5_wrist_3_link">
+        <pose>0 0 0 3.1415926535897931 0 0</pose>
+      </frame>
+      <frame name="ur5_ft_frame" attached_to="ur5_wrist_3_link-ft_frame">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <ros2_control name="ur5_gazebo_system" type="system">
+        <hardware>
+          <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </hardware>
+        <joint name="ur5_shoulder_pan_joint">
+          <command_interface name="position" />
+          <state_interface name="position">
+            <param name="initial_value">0.0</param>
+          </state_interface>
+          <state_interface name="velocity" />
+        </joint>
+        <joint name="ur5_shoulder_lift_joint">
+          <command_interface name="position" />
+          <state_interface name="position">
+            <param name="initial_value">-1.5707963267948966</param>
+          </state_interface>
+          <state_interface name="velocity" />
+        </joint>
+        <joint name="ur5_elbow_joint">
+          <command_interface name="position" />
+          <state_interface name="position">
+            <param name="initial_value">1.5707963267948966</param>
+          </state_interface>
+          <state_interface name="velocity" />
+        </joint>
+        <joint name="ur5_wrist_1_joint">
+          <command_interface name="position" />
+          <state_interface name="position">
+            <param name="initial_value">-1.5707963267948966</param>
+          </state_interface>
+          <state_interface name="velocity" />
+        </joint>
+        <joint name="ur5_wrist_2_joint">
+          <command_interface name="position" />
+          <state_interface name="position">
+            <param name="initial_value">-1.5707963267948966</param>
+          </state_interface>
+          <state_interface name="velocity" />
+        </joint>
+        <joint name="ur5_wrist_3_joint">
+          <command_interface name="position" />
+          <state_interface name="position">
+            <param name="initial_value">0.0</param>
+          </state_interface>
+          <state_interface name="velocity" />
+        </joint>
+      </ros2_control>
+    </model>
+    <model name="ur7e_right">
+      <static>false</static>
+      <pose>0.8 0 0.70 0 0 3.141592653589793</pose>
+      <joint name="ur7e_base_joint" type="fixed">
+        <pose relative_to="__model__">0 0 0 0 0 0</pose>
+        <parent>world</parent>
+        <child>ur7e_base_link</child>
+      </joint>
+      <link name="ur7e_base_link">
+        <pose relative_to="ur7e_base_joint">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>4</mass>
+          <inertia>
+            <ixx>0.0044333315599999999</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0044333315599999999</iyy>
+            <iyz>0</iyz>
+            <izz>0.0071999999999999998</izz>
+          </inertia>
+        </inertial>
+        <collision name="ur7e_base_link_inertia_collision">
+          <pose>0 0 0 0 0 -2.4492935982947059e-16</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5e/collision/base.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ur7e_base_link_inertia_visual">
+          <pose>0 0 0 0 0 -2.4492935982947059e-16</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5e/visual/base.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      <gravity>false</gravity></link>
+      <joint name="ur7e_shoulder_pan_joint" type="revolute">
+        <pose relative_to="ur7e_base_link">0 0 0.16250000000000001 0 0 3.1415926535897931</pose>
+        <parent>ur7e_base_link</parent>
+        <child>ur7e_shoulder_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-6.2831853071795862</lower>
+            <upper>6.2831853071795862</upper>
+            <effort>150</effort>
+            <velocity>3.1415926535897931</velocity>
+          </limit>
+          <dynamics>
+            <damping>0</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="ur7e_shoulder_link">
+        <pose relative_to="ur7e_shoulder_pan_joint">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 -0.0019300000000000001 -0.025610000000000001 1.570796326794897 0 0</pose>
+          <mass>3.7610000000000001</mass>
+          <inertia>
+            <ixx>0.0070020999999999998</ixx>
+            <ixy>7.3e-07</ixy>
+            <ixz>-1.0530000000000001e-05</ixz>
+            <iyy>0.0064809100000000003</iyy>
+            <iyz>0.00049994000000000004</iyz>
+            <izz>0.0065728599999999998</izz>
+          </inertia>
+        </inertial>
+        <collision name="ur7e_shoulder_link_collision">
+          <pose>0 0 0 0 0 3.1415926535897931</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5e/collision/shoulder.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ur7e_shoulder_link_visual">
+          <pose>0 0 0 0 0 3.1415926535897931</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5e/visual/shoulder.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      <gravity>false</gravity></link>
+      <joint name="ur7e_shoulder_lift_joint" type="revolute">
+        <pose relative_to="ur7e_shoulder_link">0 0 0 1.5707963270000003 0 0</pose>
+        <parent>ur7e_shoulder_link</parent>
+        <child>ur7e_upper_arm_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-6.2831853071795862</lower>
+            <upper>6.2831853071795862</upper>
+            <effort>150</effort>
+            <velocity>3.1415926535897931</velocity>
+          </limit>
+          <dynamics>
+            <damping>0</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="ur7e_upper_arm_link">
+        <pose relative_to="ur7e_shoulder_lift_joint">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>-0.21249999999999999 0 0.11336 0 0 0</pose>
+          <mass>8.0579999999999998</mass>
+          <inertia>
+            <ixx>0.01505885</ixx>
+            <ixy>-5.3999999999999998e-05</ixy>
+            <ixz>5.6300000000000003e-06</ixz>
+            <iyy>0.33388086</iyy>
+            <iyz>-1.81e-06</iyz>
+            <izz>0.33247207000000001</izz>
+          </inertia>
+        </inertial>
+        <collision name="ur7e_upper_arm_link_collision">
+          <pose>0 0 0.13800000000000001 1.5707963267948959 5.5511151231257827e-17 -1.5707963267948959</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5e/collision/upperarm.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ur7e_upper_arm_link_visual">
+          <pose>0 0 0.13800000000000001 1.5707963267948959 5.5511151231257827e-17 -1.5707963267948959</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5e/visual/upperarm.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      <gravity>false</gravity></link>
+      <joint name="ur7e_elbow_joint" type="revolute">
+        <pose relative_to="ur7e_upper_arm_link">-0.42499999999999999 0 0 0 0 0</pose>
+        <parent>ur7e_upper_arm_link</parent>
+        <child>ur7e_forearm_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-3.1415926535897931</lower>
+            <upper>3.1415926535897931</upper>
+            <effort>150</effort>
+            <velocity>3.1415926535897931</velocity>
+          </limit>
+          <dynamics>
+            <damping>0</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="ur7e_forearm_link">
+        <pose relative_to="ur7e_elbow_joint">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>-0.2422 0 0.026499999999999999 0 0 0</pose>
+          <mass>2.8460000000000001</mass>
+          <inertia>
+            <ixx>0.0039963200000000003</ixx>
+            <ixy>-1.365e-05</ixy>
+            <ixz>0.00137272</ixz>
+            <iyy>0.078792539999999994</iyy>
+            <iyz>-6.6000000000000003e-06</iyz>
+            <izz>0.078485100000000002</izz>
+          </inertia>
+        </inertial>
+        <collision name="ur7e_forearm_link_collision">
+          <pose>0 0 0.0070000000000000001 1.5707963267948959 5.5511151231257827e-17 -1.5707963267948959</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5e/collision/forearm.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ur7e_forearm_link_visual">
+          <pose>0 0 0.0070000000000000001 1.5707963267948959 5.5511151231257827e-17 -1.5707963267948959</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5e/visual/forearm.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      <gravity>false</gravity></link>
+      <joint name="ur7e_wrist_1_joint" type="revolute">
+        <pose relative_to="ur7e_forearm_link">-0.39219999999999999 0 0.1333 0 0 0</pose>
+        <parent>ur7e_forearm_link</parent>
+        <child>ur7e_wrist_1_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-6.2831853071795862</lower>
+            <upper>6.2831853071795862</upper>
+            <effort>28</effort>
+            <velocity>3.1415926535897931</velocity>
+          </limit>
+          <dynamics>
+            <damping>0</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="ur7e_wrist_1_link">
+        <pose relative_to="ur7e_wrist_1_joint">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 -0.01634 -0.0018 1.570796326794897 0 0</pose>
+          <mass>1.3700000000000001</mass>
+          <inertia>
+            <ixx>0.0016549100000000001</ixx>
+            <ixy>-2.8200000000000001e-06</ixy>
+            <ixz>-4.3800000000000004e-06</ixz>
+            <iyy>0.00135962</iyy>
+            <iyz>0.00010157000000000001</iyz>
+            <izz>0.00126279</izz>
+          </inertia>
+        </inertial>
+        <collision name="ur7e_wrist_1_link_collision">
+          <pose>0 0 -0.127 1.5707963267948959 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5e/collision/wrist1.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ur7e_wrist_1_link_visual">
+          <pose>0 0 -0.127 1.5707963267948959 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5e/visual/wrist1.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      <gravity>false</gravity></link>
+      <joint name="ur7e_wrist_2_joint" type="revolute">
+        <pose relative_to="ur7e_wrist_1_link">0 -0.099699999999999997 -2.0448811822978519e-11 1.5707963270000003 0 0</pose>
+        <parent>ur7e_wrist_1_link</parent>
+        <child>ur7e_wrist_2_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-6.2831853071795862</lower>
+            <upper>6.2831853071795862</upper>
+            <effort>28</effort>
+            <velocity>3.1415926535897931</velocity>
+          </limit>
+          <dynamics>
+            <damping>0</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="ur7e_wrist_2_link">
+        <pose relative_to="ur7e_wrist_2_joint">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0.01634 -0.0018 -1.570796326794897 0 0</pose>
+          <mass>1.3</mass>
+          <inertia>
+            <ixx>0.0013561700000000001</ixx>
+            <ixy>-2.74e-06</ixy>
+            <ixz>4.4399999999999998e-06</ixz>
+            <iyy>0.00127827</iyy>
+            <iyz>-5.0479999999999998e-05</iyz>
+            <izz>0.00096613999999999999</izz>
+          </inertia>
+        </inertial>
+        <collision name="ur7e_wrist_2_link_collision">
+          <pose>0 0 -0.099699999999999997 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5e/collision/wrist2.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ur7e_wrist_2_link_visual">
+          <pose>0 0 -0.099699999999999997 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5e/visual/wrist2.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+      <gravity>false</gravity></link>
+      <joint name="ur7e_wrist_3_joint" type="revolute">
+        <pose relative_to="ur7e_wrist_2_link">0 0.099599999999999994 -2.0428301480126979e-11 -1.5707963270000003 1.2246467991473527e-16 -1.224646799147353e-16</pose>
+        <parent>ur7e_wrist_2_link</parent>
+        <child>ur7e_wrist_3_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-6.2831853071795862</lower>
+            <upper>6.2831853071795862</upper>
+            <effort>28</effort>
+            <velocity>3.1415926535897931</velocity>
+          </limit>
+          <dynamics>
+            <damping>0</damping>
+            <friction>0</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="ur7e_wrist_3_link">
+        <pose relative_to="ur7e_wrist_3_joint">0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>-6.7381409219599794e-18 5.281643515207055e-18 0.022964980582524282 0 0 0</pose>
+          <mass>0.51500000000000001</mass>
+          <inertia>
+            <ixx>0.001629574275989806</ixx>
+            <ixy>6.0000000000070815e-08</ixy>
+            <ixz>-1.6999999999975001e-07</ixz>
+            <iyy>0.0013817142759898059</iyy>
+            <iyz>-9.2000000000014038e-07</iyz>
+            <izz>0.00080756000000000014</izz>
+          </inertia>
+        </inertial>
+        <collision name="ur7e_wrist_3_link_collision">
+          <pose>0 -0.00050000000000000001 -0.098900000000000002 1.5707963267948959 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5e/collision/wrist3.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <collision name="ur7e_wrist_3_link_fixed_joint_lump__ur7e_gripper_finger_left_collision_collision_1">
+          <pose>-4.163336342344337e-17 0.050000000000000003 0.105 -2.4651903288156619e-32 -2.2204460492503131e-16 2.2204460492503131e-16</pose>
+          <geometry>
+            <box>
+              <size>0.012999999999999999 0.014999999999999999 0.095000000000000001</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="ur7e_wrist_3_link_fixed_joint_lump__ur7e_gripper_finger_right_collision_collision_2">
+          <pose>0 -0.050000000000000003 0.105 -2.4651903288156619e-32 -2.2204460492503131e-16 2.2204460492503131e-16</pose>
+          <geometry>
+            <box>
+              <size>0.012999999999999999 0.014999999999999999 0.095000000000000001</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="ur7e_wrist_3_link_fixed_joint_lump__ur7e_gripper_palm_collision_collision_3">
+          <pose>-6.9388939039072284e-18 0 0.035000000000000003 -2.4651903288156619e-32 -2.2204460492503131e-16 2.2204460492503131e-16</pose>
+          <geometry>
+            <box>
+              <size>0.074999999999999997 0.074999999999999997 0.055</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ur7e_wrist_3_link_visual">
+          <pose>0 -0.00050000000000000001 -0.098900000000000002 1.5707963267948959 0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///opt/ros/jazzy/share/ur_description/meshes/ur5e/visual/wrist3.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <visual name="ur7e_wrist_3_link_fixed_joint_lump__ur7e_gripper_finger_left_visual_visual_1">
+          <pose>-4.163336342344337e-17 0.050000000000000003 0.105 -2.4651903288156619e-32 -2.2204460492503131e-16 2.2204460492503131e-16</pose>
+          <geometry>
+            <box>
+              <size>0.012999999999999999 0.014999999999999999 0.095000000000000001</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.875 0.900000036 0.9375 1</diffuse>
+            <ambient>0.875 0.900000036 0.9375 1</ambient>
+          </material>
+        </visual>
+        <visual name="ur7e_wrist_3_link_fixed_joint_lump__ur7e_gripper_finger_right_visual_visual_2">
+          <pose>0 -0.050000000000000003 0.105 -2.4651903288156619e-32 -2.2204460492503131e-16 2.2204460492503131e-16</pose>
+          <geometry>
+            <box>
+              <size>0.012999999999999999 0.014999999999999999 0.095000000000000001</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.875 0.900000036 0.9375 1</diffuse>
+            <ambient>0.875 0.900000036 0.9375 1</ambient>
+          </material>
+        </visual>
+        <visual name="ur7e_wrist_3_link_fixed_joint_lump__ur7e_gripper_palm_visual_visual_3">
+          <pose>-6.9388939039072284e-18 0 0.035000000000000003 -2.4651903288156619e-32 -2.2204460492503131e-16 2.2204460492503131e-16</pose>
+          <geometry>
+            <box>
+              <size>0.074999999999999997 0.074999999999999997 0.055</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.174999997 0.199999988 0.237499997 1</diffuse>
+            <ambient>0.174999997 0.199999988 0.237499997 1</ambient>
+          </material>
+        </visual>
+      <gravity>false</gravity></link>
+      <plugin name="gz_ros2_control::GazeboSimROS2ControlPlugin" filename="libgz_ros2_control-system.so">
+        <parameters>/home/hafsa/UR5_Reactive_Planning_GitHub_Monorepo/UR5_Reactive_Planning_Research/MultiRobot_Collaboration/collaborative_robot_cell_dynamic/config/ur7e_controllers.yaml</parameters>
+        <ros>
+          <namespace>/ur7e</namespace>
+        </ros>
+      </plugin>
+      <frame name="ur7e_base_link-base_fixed_joint" attached_to="ur7e_base_link">
+        <pose>0 0 0 0 0 3.1415926535897931</pose>
+      </frame>
+      <frame name="ur7e_base" attached_to="ur7e_base_link-base_fixed_joint">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ur7e_base_link-base_link_inertia" attached_to="ur7e_base_link">
+        <pose>0 0 0 0 0 3.1415926535897931</pose>
+      </frame>
+      <frame name="ur7e_base_link_inertia" attached_to="ur7e_base_link-base_link_inertia">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ur7e_gripper_finger_left_fixed" attached_to="ur7e_tool0">
+        <pose>0 0.050000000000000003 0.105 0 0 0</pose>
+      </frame>
+      <frame name="ur7e_gripper_finger_left" attached_to="ur7e_gripper_finger_left_fixed">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ur7e_gripper_finger_right_fixed" attached_to="ur7e_tool0">
+        <pose>0 -0.050000000000000003 0.105 0 0 0</pose>
+      </frame>
+      <frame name="ur7e_gripper_finger_right" attached_to="ur7e_gripper_finger_right_fixed">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ur7e_gripper_palm_fixed" attached_to="ur7e_tool0">
+        <pose>0 0 0.035000000000000003 0 0 0</pose>
+      </frame>
+      <frame name="ur7e_gripper_palm" attached_to="ur7e_gripper_palm_fixed">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ur7e_flange-tool0" attached_to="ur7e_flange">
+        <pose>0 0 0 1.5707963267948959 -5.5511151231257827e-17 1.5707963267948959</pose>
+      </frame>
+      <frame name="ur7e_tool0" attached_to="ur7e_flange-tool0">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ur7e_wrist_3-flange" attached_to="ur7e_wrist_3_link">
+        <pose>0 0 0 -1.5707963267948957 -1.5707963267948966 0</pose>
+      </frame>
+      <frame name="ur7e_flange" attached_to="ur7e_wrist_3-flange">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <frame name="ur7e_wrist_3_link-ft_frame" attached_to="ur7e_wrist_3_link">
+        <pose>0 0 0 3.1415926535897931 0 0</pose>
+      </frame>
+      <frame name="ur7e_ft_frame" attached_to="ur7e_wrist_3_link-ft_frame">
+        <pose>0 0 0 0 0 0</pose>
+      </frame>
+      <ros2_control name="ur7e_gazebo_system" type="system">
+        <hardware>
+          <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </hardware>
+        <joint name="ur7e_shoulder_pan_joint">
+          <command_interface name="position" />
+          <state_interface name="position">
+            <param name="initial_value">0.0</param>
+          </state_interface>
+          <state_interface name="velocity" />
+        </joint>
+        <joint name="ur7e_shoulder_lift_joint">
+          <command_interface name="position" />
+          <state_interface name="position">
+            <param name="initial_value">-1.5707963267948966</param>
+          </state_interface>
+          <state_interface name="velocity" />
+        </joint>
+        <joint name="ur7e_elbow_joint">
+          <command_interface name="position" />
+          <state_interface name="position">
+            <param name="initial_value">1.5707963267948966</param>
+          </state_interface>
+          <state_interface name="velocity" />
+        </joint>
+        <joint name="ur7e_wrist_1_joint">
+          <command_interface name="position" />
+          <state_interface name="position">
+            <param name="initial_value">-1.5707963267948966</param>
+          </state_interface>
+          <state_interface name="velocity" />
+        </joint>
+        <joint name="ur7e_wrist_2_joint">
+          <command_interface name="position" />
+          <state_interface name="position">
+            <param name="initial_value">-1.5707963267948966</param>
+          </state_interface>
+          <state_interface name="velocity" />
+        </joint>
+        <joint name="ur7e_wrist_3_joint">
+          <command_interface name="position" />
+          <state_interface name="position">
+            <param name="initial_value">0.0</param>
+          </state_interface>
+          <state_interface name="velocity" />
+        </joint>
+      </ros2_control>
+    </model>
+  </world>
+</sdf>
